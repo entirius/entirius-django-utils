@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `api_view` returns the error response for an unsupported return type: a view that returns neither a `Response`,
+  a `PaginatedResponse` nor an `HttpResponse` answers 500 with `{"error": "view returned unsupported response type"}`
+  (JSON), the status the decorator gives any other unexpected failure. Before, the response was built but not
+  returned, and Django answered its own 500 page.
+
 ## 2.4.3 — 2026-11-04
 
 ### Fixed
