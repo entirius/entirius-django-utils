@@ -45,7 +45,7 @@ def api_view(view):
             elif isinstance(response, HttpResponse):
                 return response
             else:
-                JsonResponse({"error": "view returned unsupported response type"})
+                return JsonResponse({"error": "view returned unsupported response type"}, status=500)
 
     return _wrapped
 
